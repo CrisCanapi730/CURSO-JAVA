@@ -46,4 +46,5 @@ class Perro extends Animal{
 		super.mostrarInfo(); // llamamos para que identifique solo al metodo de la clase padre
 	}
 	
+	
 }
