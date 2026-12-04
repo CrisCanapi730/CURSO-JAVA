@@ -9,6 +9,17 @@ public class Herencia {
 		Perro p1 = new Perro("Tom", 4,"Pastor aleman");
 		p1.mostrarInfo();
 		p1.mostrarInfo2();
+		
+		Animal[] animales = new Animal[3];
+		System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>");
+		animales[0] = new Animal("Lisa", 3);
+		animales[1] = new Animal("Homero", 1);
+		animales[2] = new Perro("Bart", 3, "Pitbull");
+		
+		for(int i =0; i<3; i++) {
+			animales[i].mostrarInfo(); // enlazado dinamico, java sabe cual metodo usar
+			// dependiendo del tipo de objeto
+		}
 	}
 
 }
@@ -37,7 +48,9 @@ class Perro extends Animal{
 		this.raza = raza;
 	}
 	
+	@Override // es una anotacion o annotation
 	public void mostrarInfo() {
+		super.mostrarInfo();
 		System.out.println("La raza es: " + raza);
 	}
 	
@@ -45,6 +58,5 @@ class Perro extends Animal{
 		System.out.println("============================");
 		super.mostrarInfo(); // llamamos para que identifique solo al metodo de la clase padre
 	}
-	//
 	
 }
