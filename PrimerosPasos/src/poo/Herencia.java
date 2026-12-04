@@ -20,13 +20,28 @@ public class Herencia {
 			animales[i].mostrarInfo(); // enlazado dinamico, java sabe cual metodo usar
 			// dependiendo del tipo de objeto
 		}
+		
+		System.out.println("_________________________________");
+		Animal a2 = new Perro("Berns", 5, "Pastor");
+		a2.mostrarInfo();
+		Perro perroConvertido = (Perro) a2; // hacemos esta conversion o casting para poder usar
+		perroConvertido.aumentarEdad();     // el metodo de aumentar edad de Perro
+		perroConvertido.mostrarInfo();
+		
+		Perro p2 = new Perro("Iker", 4,"Pastor aleman");
+		p2.mostrarInfo();
+		p2.aumentarEdad();
+		p2.mostrarInfo();
+		
+
+		
 	}
 
 }
 
 class Animal{
 	private String nombre;
-	private int edad;
+	protected int edad;
 	
 	public Animal(String nombre, int edad) {
 		this.nombre = nombre;
@@ -36,6 +51,10 @@ class Animal{
 	public void mostrarInfo() {
 		System.out.println("El nombre es: " + nombre);
 		System.out.println("Tiene una edad de : " + edad);
+	}
+	
+	public int getEdad() {
+		return this.edad;
 	}
 }
 
@@ -57,6 +76,11 @@ class Perro extends Animal{
 	public void mostrarInfo2() {
 		System.out.println("============================");
 		super.mostrarInfo(); // llamamos para que identifique solo al metodo de la clase padre
+	}
+	
+	public void aumentarEdad() {
+		super.edad++;
+		
 	}
 	
 }
